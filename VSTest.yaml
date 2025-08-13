@@ -1,0 +1,39 @@
+name: VSTest_Runner_App_Public
+description: ""
+settings:
+  vcs-steps:
+  - key: vcs_git
+    name: vcs
+    disabled: false
+    args:
+      authType: anonymous
+      branch: master
+      url: https://github.com/abheekm/VSTest_Runner_App.git
+    argsProtected: {}
+  build-steps:
+  - key: runner_cmd
+    name: Build
+    disabled: false
+    workDir: ""
+    args:
+      commands: dotnet build VSTest_Runner_App.sln
+    argsProtected: {}
+  - key: runner_cmd
+    name: Test
+    disabled: true
+    workDir: ""
+    args:
+      commands: dotnet test bin/Debug/net8.0/VSTest_Runner_App.dll
+    argsProtected: {}
+  - key: runner_vstest
+    name: VS Test
+    disabled: false
+    workDir: ""
+    args:
+      testAssembly: bin\Debug\net8.0\VSTest_Runner_App.dll
+    argsProtected: {}
+  artifacts:
+  - name: Sample
+    condition: buildSucceeds
+    paths:
+    - '*'
