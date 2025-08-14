@@ -1,0 +1,36 @@
+name: Test_VSTest_App
+description: ""
+settings:
+  vcs-steps:
+  - key: vcs_git
+    name: vcs
+    disabled: false
+    args:
+      authType: anonymous
+      branch: master
+      url: https://github.com/abheekm/VSTest_Runner_App.git
+    argsProtected: {}
+  build-steps:
+  - key: runner_cmd
+    name: Docker
+    disabled: false
+    workDir: ""
+    args:
+      commands: |-
+        docker logs hopeful_satoshi
+        docker volume ls
+        docker network ls
+    argsProtected: {}  
+  - key: runner_cmd
+    name: Devenv 
+    disabled: false
+    workDir: ""
+    args:
+      commands: |-
+        devenv VSTest_Runner_App.sln /Clean
+        dotnet restore
+        devenv VSTest_Runner_App.sln /Build Debug
+        devenv VSTest_Runner_App.sln /Build Release
+        devenv VSTest_Runner_App.sln /Rebuild Release
+    argsProtected: {}
+  artifacts: []
