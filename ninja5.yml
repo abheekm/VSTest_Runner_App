@@ -21,7 +21,7 @@ settings:
       key: runner_cmd
       args:
         commands: echo "Hello, World!"
-  artifacts:
+  artifacts-invalid:
     - name: Sample
       condition: buildSucceeds
       paths:
