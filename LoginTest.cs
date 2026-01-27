@@ -19,7 +19,7 @@ namespace VSTest_Runner_App
             options.AddArgument("--disable-gpu"); // Optional but recommended in headless mode
             driver = new ChromeDriver(options);
             driver.Manage().Window.Maximize();
-            driver.Navigate().GoToUrl("https://10.64.0.84:8080/login");
+            driver.Navigate().GoToUrl("http://10.64.0.84:8080/login");
         }
 
         [TestCleanup]
