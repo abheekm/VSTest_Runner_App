@@ -12,6 +12,7 @@ namespace VSTest_Runner_App
         public void TestInit()
         {
             ChromeOptions options = new ChromeOptions();
+            options.BrowserVersion = "137";
             options.AcceptInsecureCertificates = true;
             options.AddArgument("--headless");
             options.AddArgument("--no-sandbox"); // Important for CI environments
