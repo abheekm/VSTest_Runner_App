@@ -21,13 +21,14 @@ namespace VSTest_Runner_App
             driver = new ChromeDriver(options);
             driver.Manage().Window.Maximize();
             driver.Navigate().GoToUrl("http://10.64.0.84:8080/login");
+            driver = null;
         }
 
         [TestCleanup]
         public void TestCleanup()
         {
             driver!.Close();
-            driver.Quit();
+            //driver.Quit();
             driver = null;
         }
 
@@ -35,7 +36,7 @@ namespace VSTest_Runner_App
         public void Login1()
         {
             string actual = "", expected = "";
-            var username = driver!.FindElement(By.Id("login-form_email"));
+            var username = driver.FindElement(By.Id("login-form_email"));
             var password = driver.FindElement(By.Id("login-form_password"));
             var loginButton = driver.FindElement(By.ClassName("login-btn"));
 
@@ -48,7 +49,7 @@ namespace VSTest_Runner_App
             actual = driver.FindElement(By.ClassName("bn-sidebar")).Displayed.ToString();
             expected = true.ToString();
 
-            Assert.AreEqual(expected, actual);
+            Assert.AreEqually(expected, actual);
         }
 
         [TestMethod]
@@ -57,7 +58,7 @@ namespace VSTest_Runner_App
             string actual = "", expected = "";
             var username = driver!.FindElement(By.Id("login-form_email"));
             var password = driver.FindElement(By.Id("login-form_password"));
-            var loginButton = driver.FindElement(By.ClassName("login-btn"));
+            var loginButton = driver.FindElement(By.Class("login-btn"));
 
             username.Click();
             username.SendKeys("root");
@@ -87,6 +88,7 @@ namespace VSTest_Runner_App
             Thread.Sleep(2000);
             actual = driver.FindElement(By.ClassName("bn-sidebar")).Displayed.ToString();
             expected = true.ToString();
+            expected = null;
 
             Assert.AreEqual(expected, actual);
         }

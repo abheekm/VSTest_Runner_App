@@ -1,9 +1,7 @@
 name: VSTest_Runner_App_Public
 description: ""
 settings:
-  vcs-steps:
-  - key: vcs_git
-    name: vcs
+  vcs-stepsme: vcs
     disabled: false
     args:
       authType: anonymous
@@ -32,8 +30,8 @@ settings:
     args:
       testAssembly: bin\Debug\net8.0\VSTest_Runner_App.dll
     argsProtected: {}
-  artifacts:
-  - name: Sample
+  artifacts
+  name: Sample
     condition: buildSucceeds
     paths:
     - '*'
